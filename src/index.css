@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-heading: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+  }
+
+  html {
+    background-color: #ffffff;
+    color: #111827;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #ffffff;
+    color: #111827;
+    overflow-x: clip;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Subtle WhatsApp pulse for primary enquiry CTAs */
+@keyframes whatsappSoftPulse {
+  0%,
+  100% {
+    box-shadow: 0 8px 22px -6px rgba(22, 163, 74, 0.42);
+  }
+  50% {
+    box-shadow: 0 12px 30px -4px rgba(22, 163, 74, 0.62);
+  }
+}
+
+.whatsapp-pulse {
+  animation: whatsappSoftPulse 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .whatsapp-pulse {
+    animation: none !important;
+  }
+}
